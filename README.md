@@ -15,7 +15,7 @@ the brief flow, emergencies). Other docs: [VOICE.md](VOICE.md) · [PRODUCT.md](P
 | Path | What |
 |---|---|
 | `/` | Landing |
-| `/blog/` | Essays (weekly automated post + category pages) |
+| `/blog/` | Essays and category pages |
 | `/manual/` | The field manual |
 | `/plan/` | Quiz -> personalized plan, emailed free |
 | `/schedule/` | Schedule Manager |
@@ -33,7 +33,7 @@ Two independent systems. If the Pi is down the site still ships posts; they just
 ```
 sleepmedic.co (GitHub Pages, deploys on push to main)
         |
-        +-- GitHub Actions -- writes posts (weekly Gemini pipeline, commits to repo)
+        +-- GitHub Actions -- view counts (the weekly post pipeline is disabled, see OPERATIONS.md)
         |
         +-- Raspberry Pi ---- distributes (newsletter, plan emails, RSS->email, Discord)
                               pi-service/server.mjs, pm2 `sleepmedic`, port 3847
@@ -46,25 +46,20 @@ sleepmedic.co (GitHub Pages, deploys on push to main)
 npm install
 
 # Content
-node scripts/generate-blog-post.mjs      # needs GEMINI_API_KEY (normally CI-only)
 node scripts/generate-posts-index.mjs
 node scripts/generate-rss-feed.mjs
 node scripts/generate-sitemap.mjs        # add new pages to STATIC_PAGES inside the script first
 node scripts/covers/make-cover.mjs
 
-# Pipeline
-gh workflow run weekly-blog-draft-auto.yml
-
 # Deploy
 git push origin main
-ssh pi@raspberrypi.local 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
+ssh pi-ts 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
 ```
 
 ## Secrets
 
 | Secret | Location | Used by |
 |---|---|---|
-| `GEMINI_API_KEY` | GitHub repo secret | Content pipeline |
 | `RESEND_API_KEY` | Pi `.env` | Outbound email |
 | `ADMIN_KEY` | Pi `.env` | Gates admin + brief endpoints |
 | `ADMIN_EMAIL` | Pi `.env` | Daily subscriber backup |
@@ -75,4 +70,4 @@ local only, never republished).
 
 ## Cost
 
-Gemini ~$0.01-0.03/post · Pi $0 (self-hosted) · Resend free tier (3k/mo) · GA4 free.
+Pi $0 (self-hosted) · Resend free tier (3k/mo) · GA4 free.

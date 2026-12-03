@@ -6,22 +6,29 @@ The single runbook. North star and strategy: `docs/2026-08-22-north-star-free-va
 
 | What | Where | When |
 |---|---|---|
-| Blog post generated + published | `.github/workflows/weekly-blog-draft-auto.yml` | Mondays 16:00 UTC |
 | Site deploy | GitHub Pages | every push to `main` |
 | RSS poll -> new-post newsletter | Pi | every 30 min |
 | Subscriber-list backup email | Pi -> `ADMIN_EMAIL` | daily |
 | Discord notifications (subs, plan leads, new posts, briefs) | Pi | on event |
 
-The pipeline is 12 stages (Gemini). It **hard-fails** on grounding failure and on any paragraph
-with a numeric/research claim and no inline citation — a failed run publishes nothing and opens
-a GitHub issue.
+**Posts are not published automatically.** `weekly-blog-draft-auto.yml` has been disabled since 2026-10-18.
+Do not re-enable its Gemini pipeline (`scripts/generate-blog-post.mjs`): it invented paper IDs, and on
+2026-12-03 45 of its posts were replaced by "sources being checked" notices (b3cd6af; originals in git history).
+Restore one only after checking every ID and claim against the source.
+
+## Signups
+
+`/subscribe` only emails a confirm link; `GET /confirm` shows a button and only its POST subscribes. The plan quiz
+sends the plan with the same link. A request must name a source in `SOURCES` (`pi-service/server.mjs`), so add
+a new form's source there. Limits: 3 per IP per hour, 40 mails a day. Unconfirmed entries expire after 7 days
+(`pi-service/pending-subscribers.json`). The RSS watcher never mails a post older than 3 days.
+Test: `node pi-service/test-subscribe.mjs`.
 
 ## Weekly human rhythm
 
-1. **Monday** — pipeline post lands on its own. Confirm the run was green.
-2. **Weekly brief** — draft it, propose it, tap approve in Discord (see below).
-3. **Every ~2 weeks** — one pillar guide (`/guides/`, `/schedules/`).
-4. **Ongoing** — log practitioner tips into `docs/field-tips.md` as Jaden hands them over.
+1. **Weekly brief** — draft it, propose it, tap approve in Discord (see below).
+2. **Every ~2 weeks** — one pillar guide (`/guides/`, `/schedules/`).
+3. **Ongoing** — log practitioner tips into `docs/field-tips.md` as Jaden hands them over.
 
 ## Deploy
 
@@ -32,7 +39,7 @@ git push origin main          # GitHub Pages picks it up
 
 **Pi service** (anything under `pi-service/`):
 ```bash
-ssh pi@raspberrypi.local 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
+ssh pi-ts 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
 ```
 
 ## The weekly brief
@@ -57,7 +64,7 @@ Test a brief: add `&test=1` — delivers ONLY to ADMIN_EMAIL with a [TEST] subje
 |---|---|
 | `index.html`, `blog/`, `manual/`, `plan/`, `schedule/`, `schedules/`, `tools/`, `guides/`, `about/`, `privacy/` | the site |
 | `pi-service/server.mjs` | subscribe, plan-lead, unsubscribe, briefs, RSS poll, backups, Discord |
-| `scripts/generate-blog-post.mjs` | the 12-stage pipeline |
+| `scripts/generate-blog-post.mjs` | the old Gemini pipeline (disabled) |
 | `scripts/editorial/topics.yaml` | topic buckets (shift-worker only) |
 | `VOICE.md` + `scripts/editorial/style_guidelines.md` | how it's written |
 | `scripts/generate-sitemap.mjs` | sitemap — **static page list is inside the script** |
@@ -79,20 +86,14 @@ Test a brief: add `&test=1` — delivers ONLY to ADMIN_EMAIL with a [TEST] subje
 
 ```bash
 curl https://pi.sleepmedic.co/health                      # {"status":"ok","subscribers":N}
-ssh pi@raspberrypi.local 'pm2 restart sleepmedic'         # service wedged
-ssh pi@raspberrypi.local 'pm2 logs sleepmedic --lines 50' # why
+ssh pi-ts 'pm2 restart sleepmedic'         # service wedged
+ssh pi-ts 'pm2 logs sleepmedic --lines 50' # why
 sudo systemctl restart cloudflared                        # pi.sleepmedic.co unreachable
 ```
 
 **Lost subscribers?** The daily backup email to `ADMIN_EMAIL` is the off-device copy — search the
 inbox for `[backup] SleepMedic subscribers`. `pi-service/subscribers.json` is gitignored and exists
 only on the Pi.
-
-**Pipeline failed?** It opens a GitHub issue with the run link. Grounding and citation failures are
-by design — fix the source, rerun:
-```bash
-gh workflow run weekly-blog-draft-auto.yml
-```
 
 ## Config
 

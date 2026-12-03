@@ -84,7 +84,7 @@ Things the site must never be mistaken for:
 - Existing JS contracts must survive: GA4 events, `data-sm-newsletter` +
   `data-sm-newsletter-msg`, the `posts-index.json` fetch, `views.json` fetch,
   JSON-LD blocks, giscus.
-- Email capture POSTs `{ email, leadMagnet }` to `https://pi.sleepmedic.co/subscribe`.
+- Email capture POSTs `{ email, source, leadMagnet }` to `https://pi.sleepmedic.co/subscribe`.
 - Legal entity in the footer: ProtoQuiz LLC.
 - The founder's story does not exist in writing yet. Placeholders, never
   fabrication.
