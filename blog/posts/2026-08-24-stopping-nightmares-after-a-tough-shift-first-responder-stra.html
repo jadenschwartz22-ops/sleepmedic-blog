@@ -365,7 +365,7 @@
           });
           const d = await r.json();
           if (d.ok) {
-            if (msg) msg.textContent = d.already ? 'Already subscribed.' : 'Subscribed. Check your inbox.';
+            if (msg) msg.textContent = d.already ? 'Already subscribed.' : 'Check your inbox and tap the confirm link.';
             input.value = '';
             if (window.gtag) window.gtag('event', 'newsletter_subscribe', { email_domain: (email.split('@')[1] || '').toLowerCase(), source: 'post', slug: '2026-08-24-stopping-nightmares-after-a-tough-shift-first-responder-stra' });
           } else if (msg) {

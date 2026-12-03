@@ -387,7 +387,7 @@ Establish an 'anchor sleep' window. Commit to a consistent 4-5 hour block of sle
           });
           const d = await r.json();
           if (d.ok) {
-            if (msg) msg.textContent = d.already ? 'Already subscribed.' : 'Subscribed. Check your inbox.';
+            if (msg) msg.textContent = d.already ? 'Already subscribed.' : 'Check your inbox and tap the confirm link.';
             input.value = '';
             if (window.gtag) window.gtag('event', 'newsletter_subscribe', { email_domain: (email.split('@')[1] || '').toLowerCase(), source: 'post', slug: '2026-08-31-how-to-sleep-deeply-while-on-call-strategies-for-unpredictab' });
           } else if (msg) {

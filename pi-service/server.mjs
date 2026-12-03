@@ -12,7 +12,8 @@
  *   node server.mjs         # or use pm2: pm2 start server.mjs --name sleepmedic
  *
  * Endpoints:
- *   POST /subscribe         { email }
+ *   POST /subscribe         { email, source }  emails a confirm link; nothing is added until it is clicked
+ *   GET|POST /confirm       ?token=   GET shows a button, only POST subscribes
  *   POST /plan-lead         { email, answers }  quiz -> free personalized plan
  *   POST /unsubscribe       { email }
  *   GET  /plan-leads        (admin, requires ?key=ADMIN_KEY)
@@ -53,11 +54,13 @@ const RSS_URL = 'https://sleepmedic.co/blog/feed.xml';
 const POLL_INTERVAL = 30 * 60 * 1000; // 30 minutes
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL || '';
 
-const SUBS_PATH = path.join(__dirname, 'subscribers.json');
-const PENDING_BRIEF_PATH = path.join(__dirname, 'pending-brief.json');
-const LAST_POST_PATH = path.join(__dirname, '.last-post-guid.txt');
-const APP_INTEREST_PATH = path.join(__dirname, 'app-interest.json');
-const PLAN_LEADS_PATH = path.join(__dirname, 'plan-leads.json');
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+const SUBS_PATH = path.join(DATA_DIR, 'subscribers.json');
+const PENDING_SUBS_PATH = path.join(DATA_DIR, 'pending-subscribers.json');
+const PENDING_BRIEF_PATH = path.join(DATA_DIR, 'pending-brief.json');
+const LAST_POST_PATH = path.join(DATA_DIR, '.last-post-guid.txt');
+const APP_INTEREST_PATH = path.join(DATA_DIR, 'app-interest.json');
+const PLAN_LEADS_PATH = path.join(DATA_DIR, 'plan-leads.json');
 
 // Plan copy is engine-generated, but it lands in an HTML email — escape anyway.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -73,24 +76,77 @@ async function saveSubscribers(subs) {
   await fs.writeFile(SUBS_PATH, JSON.stringify(subs, null, 2));
 }
 
-// opts.skipWelcome: caller sends its own asset email instead (e.g. plan leads,
-// who get the plan itself rather than the generic welcome).
-async function addSubscriber(email, opts = {}) {
-  email = email.toLowerCase().trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'invalid email' };
+// Anyone can type anyone's address into a form, so nothing joins the list until
+// the owner of the inbox confirms. The caps bound how much a bot can make us send.
+const SOURCES = new Set(['about', 'blog-index', 'guides', 'home', 'home-hero', 'manual', 'new-parents', 'nurses',
+  'paramedics', 'philosophy-post', 'pillar', 'plan', 'post', 'schedule', 'schedules', 'shift-workers', 'tools']);
+const PER_IP_HOUR = 3;
+const MAILS_PER_DAY = Number(process.env.MAILS_PER_DAY) || 40;
+const PENDING_TTL = 7 * 24 * 60 * 60 * 1000;
+const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+let ipHits = new Map(), ipHour = 0, mailDay = '', mailCount = 0;
+function allowSignupMail(req) {
+  const ip = String(req.headers['cf-connecting-ip'] || req.socket.remoteAddress);
+  const hour = Math.floor(Date.now() / 3600000), day = new Date().toISOString().slice(0, 10);
+  if (hour !== ipHour) { ipHour = hour; ipHits = new Map(); }
+  if (day !== mailDay) { mailDay = day; mailCount = 0; }
+  ipHits.set(ip, (ipHits.get(ip) || 0) + 1);
+  if (ipHits.get(ip) > PER_IP_HOUR || mailCount >= MAILS_PER_DAY) return false;
+  mailCount++;
+  return true;
+}
+
+async function loadPending() {
+  try {
+    const all = JSON.parse(await fs.readFile(PENDING_SUBS_PATH, 'utf8'));
+    return all.filter(p => Date.now() - Date.parse(p.requestedAt) < PENDING_TTL);
+  } catch { return []; }
+}
+const savePending = (list) => fs.writeFile(PENDING_SUBS_PATH, JSON.stringify(list, null, 2));
+
+// Returns the confirm URL, or null when the address is already on the list.
+async function addPending(email, { source, leadMagnet }) {
+  if ((await loadSubscribers()).some(s => s.email === email)) return null;
+  const pending = await loadPending();
+  let entry = pending.find(p => p.email === email);
+  if (!entry) {
+    entry = { email, source, token: crypto.randomBytes(24).toString('hex'), requestedAt: new Date().toISOString() };
+    if (leadMagnet) entry.leadMagnet = String(leadMagnet).slice(0, 40);
+    pending.push(entry);
+    await savePending(pending);
+  }
+  return `${PUBLIC_BASE}/confirm?token=${entry.token}`;
+}
+
+async function confirmSubscriber(token) {
+  const pending = await loadPending();
+  const entry = pending.find(p => p.token === token);
+  if (!entry) return false;
+  await savePending(pending.filter(p => p !== entry));
+  const { email, source, leadMagnet } = entry;
   const subs = await loadSubscribers();
-  if (subs.find(s => s.email === email)) return { ok: true, already: true };
-  const source = String(opts.source || 'newsletter').slice(0, 40);
-  const entry = { email, subscribedAt: new Date().toISOString(), source };
-  if (opts.leadMagnet) entry.leadMagnet = String(opts.leadMagnet).slice(0, 40);
-  subs.push(entry);
+  if (subs.some(s => s.email === email)) return true;
+  subs.push({ email, subscribedAt: new Date().toISOString(), source, ...(leadMagnet && { leadMagnet }) });
   await saveSubscribers(subs);
   console.log(`+ subscriber: ${email} via ${source} (total: ${subs.length})`);
   notifyDiscord(`**[NEWSLETTER] New subscriber** \`${email}\` via \`${source}\` \u2014 **total: ${subs.length}**`);
-  if (!opts.skipWelcome) {
+  // Plan leads already got their plan; no second welcome.
+  if (source !== 'plan') {
     sendWelcomeEmail(email, source).catch(err => console.error(`Welcome email failed for ${email}: ${err.message}`));
   }
-  return { ok: true };
+  return true;
+}
+
+const button = (href, label) => `<a href="${href}" style="display:inline-block;padding:12px 24px;background:#a78bfa;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">${label}</a>`;
+
+async function sendConfirmEmail(email, url) {
+  await sendEmail(email, 'Confirm your SleepMedic signup', `
+    <div style="max-width:560px;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;color:#333;">
+      <p style="font-size:16px;line-height:1.6;">Someone entered this address at sleepmedic.co. If it was you, confirm below.</p>
+      ${button(url, 'Confirm my signup')}
+      <p style="font-size:13px;line-height:1.6;color:#777;margin-top:24px;">If it wasn't you, ignore this. You will not be added and we will not write again.</p>
+    </div>`);
 }
 
 async function removeSubscriber(email) {
@@ -190,7 +246,6 @@ async function sendWelcomeEmail(email, source = 'newsletter') {
       ${unsubFooter(email)}
     </div>
   `;
-  const btn = (href, label) => `<a href="${href}" style="display:inline-block;padding:12px 24px;background:#a78bfa;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">${label}</a>`;
 
   let subject = 'Welcome to SleepMedic';
   let body;
@@ -199,14 +254,14 @@ async function sendWelcomeEmail(email, source = 'newsletter') {
     body = `
       <h2 style="margin-bottom:8px;">You're in.</h2>
       <p style="font-size:16px;line-height:1.6;">Keep the manual where you can reach it &mdash; it prints clean, so a copy in your bag or on the station fridge works:</p>
-      ${btn('https://www.sleepmedic.co/manual/', 'Open the manual (print from there)')}
+      ${button('https://www.sleepmedic.co/manual/', 'Open the manual (print from there)')}
       <p style="font-size:16px;line-height:1.6;margin-top:24px;">The next step is making it yours. The <a href="https://www.sleepmedic.co/plan/" style="color:#a78bfa;">free plan builder</a> takes the same rules and computes your anchors, caffeine cutoff, and light windows against the shifts you actually work. Two minutes, printable, no account.</p>`;
   } else {
     body = `
       <h2 style="margin-bottom:8px;">You're in.</h2>
       <p style="font-size:16px;line-height:1.6;">SleepMedic is sleep science for people who sleep against the clock &mdash; shift workers, night crews, new parents. No 9-to-5 assumptions, every claim cited.</p>
       <p style="font-size:16px;line-height:1.6;">Start with the manual. It is free, printable, and cited to source:</p>
-      ${btn('https://www.sleepmedic.co/manual/', "The Shift Worker's Field Manual")}
+      ${button('https://www.sleepmedic.co/manual/', "The Shift Worker's Field Manual")}
       <p style="font-size:16px;line-height:1.6;margin-top:24px;">When you want it built around your actual schedule, the <a href="https://www.sleepmedic.co/plan/" style="color:#a78bfa;">free plan builder</a> computes your anchors, caffeine cutoff, and light windows for every kind of day you work.</p>`;
   }
   await sendEmail(email, subject, wrap(body));
@@ -238,7 +293,7 @@ async function savePlanLead(email, answers) {
 
 // Compact email version of the plan. Same computed numbers as the web page —
 // the engine runs again here rather than trusting anything from the client.
-function planEmailHtml(plan, email) {
+function planEmailHtml(plan, confirmUrl) {
   const p = 'font-size:15px;line-height:1.6;margin:0 0 10px;';
   const muted = 'font-size:13px;line-height:1.55;color:#666;margin:0 0 4px;';
 
@@ -298,14 +353,15 @@ function planEmailHtml(plan, email) {
       </p>
       <p style="${muted}">Every time above is calculated from the two wake times you gave us. This is general guidance for healthy adults, not medical advice.</p>
 
-      <hr style="margin:32px 0;border:none;border-top:1px solid #eee;">
-      ${unsubFooter(email)}
+      ${confirmUrl ? `<hr style="margin:32px 0;border:none;border-top:1px solid #eee;">
+      <p style="${p}">Want the short weekly brief too? Nothing is sent unless you confirm.</p>
+      ${button(confirmUrl, 'Yes, send me the brief')}` : ''}
     </div>
   `;
 }
 
-async function sendPlanEmail(email, plan) {
-  await sendEmail(email, 'Your SleepMedic sleep plan', planEmailHtml(plan, email));
+async function sendPlanEmail(email, plan, confirmUrl) {
+  await sendEmail(email, 'Your SleepMedic sleep plan', planEmailHtml(plan, confirmUrl));
   console.log(`Plan email sent to ${email}`);
 }
 
@@ -390,6 +446,11 @@ async function checkForNewPost() {
 
     const lastGuid = await getLastPostGuid();
     if (guid === lastGuid) return null;
+    // Taking a post down makes an older one the newest item; never mail that.
+    if (!(Date.now() - Date.parse(pubDate) < 3 * 24 * 60 * 60 * 1000)) {
+      await setLastPostGuid(guid);
+      return null;
+    }
 
     return {
       title: title.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'),
@@ -450,12 +511,35 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Subscribe
+  // Subscribe: every site form sends its source; a post without one is not from the site.
   if (url.pathname === '/subscribe' && req.method === 'POST') {
     const body = await parseBody(req);
-    if (!body.email) { json(res, 400, { error: 'email required' }); return; }
-    const result = await addSubscriber(body.email, { source: body.source, leadMagnet: body.leadMagnet });
-    json(res, result.ok ? 200 : 400, result);
+    const email = String(body.email || '').toLowerCase().trim();
+    if (!validEmail(email)) { json(res, 400, { ok: false, error: 'invalid email' }); return; }
+    if (!SOURCES.has(body.source)) { json(res, 400, { ok: false, error: 'signup rejected' }); return; }
+    if (!allowSignupMail(req)) { json(res, 429, { ok: false, error: 'Too many signups right now. Try again later.' }); return; }
+    const confirmUrl = await addPending(email, body);
+    if (confirmUrl) await sendConfirmEmail(email, confirmUrl);
+    json(res, 200, { ok: true, already: !confirmUrl });
+    return;
+  }
+
+  // Never subscribe on GET: mail scanners open every link.
+  if (url.pathname === '/confirm') {
+    const token = url.searchParams.get('token');
+    const page = (status, inner) => {
+      res.writeHead(status, { 'Content-Type': 'text/html' });
+      res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;max-width:480px;margin:60px auto;padding:0 16px;color:#222;">${inner}</body>`);
+    };
+    const expired = '<h2>Link expired</h2><p>This link was already used or is too old. Sign up again at sleepmedic.co.</p>';
+    const entry = (await loadPending()).find(p => p.token === token);
+    if (!entry) { page(404, expired); return; }
+    if (req.method !== 'POST') {
+      page(200, `<h2>Confirm your signup</h2><form method="POST" action="/confirm?token=${entry.token}"><button style="padding:12px 24px;background:#7c5ce0;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;">Confirm</button></form>`);
+      return;
+    }
+    if (await confirmSubscriber(token)) page(200, "<h2>You're in</h2><p>Your signup is confirmed.</p>");
+    else page(404, expired);
     return;
   }
 
@@ -463,19 +547,19 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/plan-lead' && req.method === 'POST') {
     const body = await parseBody(req);
     const email = String(body.email || '').toLowerCase().trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { json(res, 400, { error: 'invalid email' }); return; }
+    if (!validEmail(email)) { json(res, 400, { error: 'invalid email' }); return; }
 
     // The answers must produce a real plan before we accept the lead.
     const plan = buildPlan(body.answers || {});
     if (!plan.ok) { json(res, 400, { error: 'invalid answers', fields: plan.errors }); return; }
 
+    if (!allowSignupMail(req)) { json(res, 429, { error: 'too many requests' }); return; }
     const { count, returning } = await savePlanLead(email, plan.answers);
-    // skipWelcome: plan leads get the plan, not the generic welcome.
-    await addSubscriber(email, { skipWelcome: true, source: 'plan' });
+    const confirmUrl = await addPending(email, { source: 'plan' });
 
     json(res, 200, { ok: true, emailed: true });
     notifyDiscord(`**[PLAN] Quiz completed** \`${email}\` — pattern: \`${plan.answers.pattern}\`${plan.answers.patternOther ? ` (typed: "${plan.answers.patternOther.replace(/[`*_]/g, '')}" - add it?)` : ''}, struggle: \`${plan.answers.struggle}\`${returning ? ' (repeat)' : ''} — **total plan leads: ${count}**`);
-    sendPlanEmail(email, plan).catch(err => console.error(`Plan email failed for ${email}: ${err.message}`));
+    sendPlanEmail(email, plan, confirmUrl).catch(err => console.error(`Plan email failed for ${email}: ${err.message}`));
     return;
   }
 

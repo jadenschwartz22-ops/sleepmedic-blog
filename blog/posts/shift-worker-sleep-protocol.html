@@ -428,7 +428,7 @@
           });
           const d = await r.json();
           if (d.ok) {
-            msg.textContent = d.already ? 'Already subscribed.' : 'Subscribed. Check your inbox.';
+            msg.textContent = d.already ? 'Already subscribed.' : 'Check your inbox and tap the confirm link.';
             input.value = '';
             if (window.gtag) window.gtag('event', 'newsletter_subscribe', { source: 'pillar', slug: 'shift-worker-sleep-protocol' });
           } else {

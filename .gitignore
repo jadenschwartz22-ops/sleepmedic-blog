@@ -24,7 +24,8 @@ Thumbs.db
 .claude/
 
 # Pi runtime data (never commit subscriber / interest data)
-pi-service/subscribers.json
+pi-service/subscribers*.json
+pi-service/pending-subscribers.json
 pi-service/app-interest.json
 pi-service/plan-leads.json
 pi-service/.last-post-guid.txt

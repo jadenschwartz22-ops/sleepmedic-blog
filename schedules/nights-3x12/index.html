@@ -381,7 +381,7 @@
             body: JSON.stringify({ email, source: f.dataset.smSource || 'schedules', leadMagnet: f.dataset.smLeadMagnet })
           });
           const j = await r.json();
-          if (msg) msg.textContent = j.ok ? (j.already ? 'Already subscribed.' : 'Subscribed. Check your inbox.') : (j.error || 'Something went wrong.');
+          if (msg) msg.textContent = j.ok ? (j.already ? 'Already subscribed.' : 'Check your inbox and tap the confirm link.') : (j.error || 'Something went wrong.');
           if (j.ok && input) input.value = '';
         } catch {
           if (msg) msg.textContent = 'Could not reach the server. Try again in a minute.';
