@@ -77,7 +77,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  overflow-wrap: break-word;
 }
+/* Raw source URLs must wrap or they widen the whole page on phones. */
+.post-content a, .sources li { overflow-wrap: anywhere; }
 
 h1, h2, h3, h4 { color: var(--text); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
 
@@ -142,16 +145,16 @@ img { max-width: 100%; }
 }
 .nav-cta:hover { background: rgba(167,139,250,0.18); color: var(--text) !important; }
 
-@media (max-width: 560px) {
-  .site-nav { padding: 14px 16px; gap: 10px; }
-  .nav-links { gap: 14px; }
+/* Six links plus the CTA need ~600px, so they take their own row below that. */
+@media (max-width: 700px) {
+  .site-nav { padding: 14px 16px; gap: 10px; flex-wrap: wrap; }
+  .site-nav .nav-links { width: 100%; justify-content: space-between; }
+  .nav-links { flex-wrap: wrap; gap: 10px; }
   .nav-links a { font-size: 0.8rem; }
   .nav-cta { padding: 7px 12px; font-size: 0.78rem; }
-}
-@media (max-width: 380px) {
   .nav-cta-full { display: none; }
 }
-@media (min-width: 381px) {
+@media (min-width: 701px) {
   .nav-cta-short { display: none; }
 }
 
@@ -194,7 +197,7 @@ img { max-width: 100%; }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 18px;
 }
 .card {
