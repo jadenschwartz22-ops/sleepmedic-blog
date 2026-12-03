@@ -1,60 +1,5 @@
 [
   {
-    "title": "How to Quiet Your Mind After a High-Stress Night Shift",
-    "slug": "2026-10-12-how-to-quiet-your-mind-after-a-high-stress-night-shift",
-    "excerpt": "Feeling wired after your night shift? Learn psychological techniques and rituals to interrupt adrenaline, reset your nervous system, and finally achieve restorative sleep.",
-    "date": "2026-10-12",
-    "dateFormatted": "October 12, 2026",
-    "readTime": 7,
-    "category": "science",
-    "categoryLabel": "hard-transitions",
-    "coverImage": "posts/images/2026-10-12-how-to-quiet-your-mind-after-a-high-stress-night-shift-cover.jpg"
-  },
-  {
-    "title": "Reclaim Your Weekend: Beat Social Jet Lag Without the Crash",
-    "slug": "2026-09-14-reclaim-your-weekend-beat-social-jet-lag-without-the-crash",
-    "excerpt": "Shift work isolates you. Learn the counter-intuitive strategy to sync your social life and health on weekends, avoiding the Monday crash and chronic exhaustion.",
-    "date": "2026-09-14",
-    "dateFormatted": "September 14, 2026",
-    "readTime": 8,
-    "category": "science",
-    "categoryLabel": "hard-transitions",
-    "coverImage": "posts/images/2026-09-14-reclaim-your-weekend-beat-social-jet-lag-without-the-crash-cover.jpg"
-  },
-  {
-    "title": "Instant Alertness: Stopping Micro-Sleep on Critical Night Shifts",
-    "slug": "2026-09-07-instant-alertness-stopping-micro-sleep-on-critical-night-shi",
-    "excerpt": "The sudden fade into micro-sleep during a high-stakes night shift can feel terrifying. Discover immediate brain hacks and proactive strategies elite professionals use to maintain razor-sharp focus when it counts most.",
-    "date": "2026-09-07",
-    "dateFormatted": "September 7, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "hard-transitions",
-    "coverImage": "posts/images/2026-09-07-instant-alertness-stopping-micro-sleep-on-critical-night-shi-cover.jpg"
-  },
-  {
-    "title": "How to Sleep Deeply While On Call: Strategies for Unpredictable Schedules",
-    "slug": "2026-08-31-how-to-sleep-deeply-while-on-call-strategies-for-unpredictab",
-    "excerpt": "The pager's silent threat can steal your rest. Learn how to quiet on-call anxiety, build sleep resilience, and recover faster from unexpected wake-ups.",
-    "date": "2026-08-31",
-    "dateFormatted": "August 31, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "shift-patterns",
-    "coverImage": "posts/images/2026-08-31-how-to-sleep-deeply-while-on-call-strategies-for-unpredictab-cover.jpg"
-  },
-  {
-    "title": "Stopping Nightmares After a Tough Shift: First Responder Strategies",
-    "slug": "2026-08-24-stopping-nightmares-after-a-tough-shift-first-responder-stra",
-    "excerpt": "For first responders, the echoes of a tough shift can invade sleep as nightmares and flashbacks. Discover immediate, trauma-informed strategies to decompress and reclaim restorative rest.",
-    "date": "2026-08-24",
-    "dateFormatted": "August 24, 2026",
-    "readTime": 5,
-    "category": "science",
-    "categoryLabel": "life-on-shift",
-    "coverImage": "posts/images/2026-08-24-stopping-nightmares-after-a-tough-shift-first-responder-stra-cover.jpg"
-  },
-  {
     "title": "What This Site Is Now",
     "slug": "2026-08-23-what-this-site-is-now",
     "excerpt": "SleepMedic spent a year as an automated sleep magazine and reached almost nobody. One page carried half the traffic: the one written for people who work nights. Here is the new direction, and what I got wrong.",
@@ -68,7 +13,7 @@
   {
     "title": "Eat on Day Hours, Even When You Work Nights",
     "slug": "2026-08-22-eat-on-day-hours-even-when-you-work-nights",
-    "excerpt": "A 2025 randomized trial fed two groups identical food and changed only the hour. The daytime eaters avoided circadian misalignment entirely. Here is what a night worker does with that.",
+    "excerpt": "A randomized trial fed two groups identical food and changed only the hour. The daytime eaters avoided the internal circadian misalignment the night eaters developed. Here is what a night worker does with that.",
     "date": "2026-08-22",
     "dateFormatted": "August 22, 2026",
     "readTime": 6,
@@ -110,292 +55,6 @@
     "coverImage": "posts/images/2026-08-22-the-split-nap-cover.jpg"
   },
   {
-    "title": "Why Deep Sleep Evades You in Perimenopause and How to Find It",
-    "slug": "2026-08-20-why-deep-sleep-evades-you-in-perimenopause-and-how-to-find-i",
-    "excerpt": "Feeling restless, anxious, and drained in perimenopause? Discover the hidden hormonal shifts beyond hot flashes and implement targeted strategies to reclaim restorative deep sleep.",
-    "date": "2026-08-20",
-    "dateFormatted": "August 20, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-08-20-why-deep-sleep-evades-you-in-perimenopause-and-how-to-find-i-cover.jpg"
-  },
-  {
-    "title": "Are You a True Night Owl or Just Misaligned?",
-    "slug": "2026-08-17-are-you-a-true-night-owl-or-just-misaligned",
-    "excerpt": "Feeling wired at 2 AM? Discover if your late nights are a true biological chronotype or a schedule mismatch. Stop blaming yourself and find your rhythm.",
-    "date": "2026-08-17",
-    "dateFormatted": "August 17, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "Science",
-    "coverImage": "posts/images/2026-08-17-are-you-a-true-night-owl-or-just-misaligned-cover.jpg"
-  },
-  {
-    "title": "Conquer Morning Brain Fog: Stop Sleep Inertia Fast",
-    "slug": "2026-08-13-conquer-morning-brain-fog-stop-sleep-inertia-fast",
-    "excerpt": "Waking up groggy, despite enough sleep? This 'sleep drunkenness' isn't just annoying; it's a real neurological state. Uncover its science and beat it.",
-    "date": "2026-08-13",
-    "dateFormatted": "August 13, 2026",
-    "readTime": 7,
-    "category": "science",
-    "categoryLabel": "sleep-hygiene",
-    "coverImage": "posts/images/2026-08-13-conquer-morning-brain-fog-stop-sleep-inertia-fast-cover.jpg"
-  },
-  {
-    "title": "How to Quiet Racing Thoughts at 2 AM: The Cognitive Shuffling Method",
-    "slug": "2026-08-10-how-to-quiet-racing-thoughts-at-2-am-the-cognitive-shuffling",
-    "excerpt": "Racing thoughts keeping you awake? Cognitive shuffling offers a science-backed way to interrupt anxious loops, guiding your mind to sleep without screens or medication.",
-    "date": "2026-08-10",
-    "dateFormatted": "August 10, 2026",
-    "readTime": 7,
-    "category": "tools",
-    "categoryLabel": "Tools",
-    "coverImage": "posts/images/2026-08-10-how-to-quiet-racing-thoughts-at-2-am-the-cognitive-shuffling-cover.jpg"
-  },
-  {
-    "title": "Why Your Sleep Still Fails After a Viral Illness: The Hidden Mechanisms",
-    "slug": "2026-08-03-why-your-sleep-still-fails-after-a-viral-illness-the-hidden-",
-    "excerpt": "Persistent exhaustion despite sleeping after a viral infection like Long COVID is frustrating. Discover the science behind disrupted deep sleep and circadian rhythms, and how to reclaim restorative rest.",
-    "date": "2026-08-03",
-    "dateFormatted": "August 3, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-08-03-why-your-sleep-still-fails-after-a-viral-illness-the-hidden--cover.jpg"
-  },
-  {
-    "title": "Low Sleep Tracker Score? What to Change Tonight.",
-    "slug": "2026-07-30-low-sleep-tracker-score-what-to-change-tonight",
-    "excerpt": "Frustrated by cryptic sleep tracker scores? Learn to translate 'low REM' or 'poor quality' into immediate, actionable steps to improve your sleep, starting tonight.",
-    "date": "2026-07-30",
-    "dateFormatted": "July 30, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "tools",
-    "coverImage": "posts/images/2026-07-30-low-sleep-tracker-score-what-to-change-tonight-cover.jpg"
-  },
-  {
-    "title": "How to Get Functional Sleep with a Newborn",
-    "slug": "2026-07-23-how-to-get-functional-sleep-with-a-newborn",
-    "excerpt": "Fragmented sleep with a newborn feels impossible. Learn science-backed strategies like micro-napping and strategic rest to reclaim energy and mental clarity.",
-    "date": "2026-07-23",
-    "dateFormatted": "July 23, 2026",
-    "readTime": 6,
-    "category": "special",
-    "categoryLabel": "Life Stages",
-    "coverImage": "posts/images/2026-07-23-how-to-get-functional-sleep-with-a-newborn-cover.jpg"
-  },
-  {
-    "title": "L-theanine, GABA, Ashwagandha: What Clinical Trials Show for Anxiety & Sleep",
-    "slug": "2026-07-20-l-theanine-gaba-ashwagandha-what-clinical-trials-show-for-an",
-    "excerpt": "Tired of restless nights and constant worry? We unpack the clinical evidence behind L-theanine, GABA, and Ashwagandha for stress and sleep.",
-    "date": "2026-07-20",
-    "dateFormatted": "July 20, 2026",
-    "readTime": 7,
-    "category": "trending",
-    "categoryLabel": "Trending",
-    "coverImage": "posts/images/2026-07-20-l-theanine-gaba-ashwagandha-what-clinical-trials-show-for-an-cover.jpg"
-  },
-  {
-    "title": "What Can I Eat on Night Shift to Stop Bloating?",
-    "slug": "2026-07-16-what-can-i-eat-on-night-shift-to-stop-bloating",
-    "excerpt": "Shift work wreaks havoc on your gut. Discover specific meal timing and strategic food choices that can repair your digestion and boost energy, even with chaotic schedules.",
-    "date": "2026-07-16",
-    "dateFormatted": "July 16, 2026",
-    "readTime": 7,
-    "category": "science",
-    "categoryLabel": "shift-work",
-    "coverImage": "posts/images/2026-07-16-what-can-i-eat-on-night-shift-to-stop-bloating-cover.jpg"
-  },
-  {
-    "title": "The Sleep Paradox: Why Trying to Sleep Keeps You Awake",
-    "slug": "2026-07-13-the-sleep-paradox-why-trying-to-sleep-keeps-you-awake",
-    "excerpt": "Discover the frustrating truth: the harder you try to fall asleep, the more elusive it becomes. Learn to disengage from sleep anxiety and trust your body's natural rhythm.",
-    "date": "2026-07-13",
-    "dateFormatted": "July 13, 2026",
-    "readTime": 7,
-    "category": "tools",
-    "categoryLabel": "Troubleshooting",
-    "coverImage": "posts/images/2026-07-13-the-sleep-paradox-why-trying-to-sleep-keeps-you-awake-cover.jpg"
-  },
-  {
-    "title": "Chronic Pain Won't Let You Sleep? A Field Manual for Relief",
-    "slug": "2026-07-09-chronic-pain-wont-let-you-sleep-a-field-manual-for-relief",
-    "excerpt": "Trapped in the relentless loop where pain prevents sleep and sleeplessness intensifies pain? Discover specific sleep strategies that reprogram your brain's pain response.",
-    "date": "2026-07-09",
-    "dateFormatted": "July 9, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-07-09-chronic-pain-wont-let-you-sleep-a-field-manual-for-relief-cover.jpg"
-  },
-  {
-    "title": "Woke Up Drained? Damage Control for Athletes After Poor Sleep",
-    "slug": "2026-07-06-woke-up-drained-damage-control-for-athletes-after-poor-sleep",
-    "excerpt": "Woke up exhausted before a crucial event? Learn immediate protocols and tactical adjustments athletes can implement to prevent injury, salvage performance, and optimize recovery after one night of inadequate sleep.",
-    "date": "2026-07-06",
-    "dateFormatted": "July 6, 2026",
-    "readTime": 6,
-    "category": "special",
-    "categoryLabel": "Life Stages",
-    "coverImage": "posts/images/2026-07-06-woke-up-drained-damage-control-for-athletes-after-poor-sleep-cover.jpg"
-  },
-  {
-    "title": "ADHD Brain Won't Shut Off? Why 'Winding Down' Fails",
-    "slug": "2026-07-02-adhd-brain-wont-shut-off-why-winding-down-fails",
-    "excerpt": "That 2 AM buzz? Discover why your ADHD brain resists sleep and learn counter-intuitive strategies to quiet the mental chatter for restful nights.",
-    "date": "2026-07-02",
-    "dateFormatted": "July 2, 2026",
-    "readTime": 7,
-    "category": "special",
-    "categoryLabel": "Life Stages",
-    "coverImage": "posts/images/2026-07-02-adhd-brain-wont-shut-off-why-winding-down-fails-cover.jpg"
-  },
-  {
-    "title": "Beyond White Noise: Actively Guiding Your Brain to Deeper Sleep",
-    "slug": "2026-06-29-beyond-white-noise-actively-guiding-your-brain-to-deeper-sle",
-    "excerpt": "Tired of white noise failing your anxious mind? Discover how scientifically engineered soundscapes actively guide your brain into truly restorative deep sleep.",
-    "date": "2026-06-29",
-    "dateFormatted": "June 29, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "tools",
-    "coverImage": "posts/images/2026-06-29-beyond-white-noise-actively-guiding-your-brain-to-deeper-sle-cover.jpg"
-  },
-  {
-    "title": "Why Sunday Night Insomnia Steals Your Week, And How To Beat It",
-    "slug": "2026-06-25-why-sunday-night-insomnia-steals-your-week-and-how-to-beat-i",
-    "excerpt": "The dread of a sleepless Sunday night, fueled by work anxiety, can sabotage your entire week. Uncover the psychological triggers and implement a proactive wind-down routine to reclaim your sleep and Monday.",
-    "date": "2026-06-25",
-    "dateFormatted": "June 25, 2026",
-    "readTime": 6,
-    "category": "tools",
-    "categoryLabel": "Troubleshooting",
-    "coverImage": "posts/images/2026-06-25-why-sunday-night-insomnia-steals-your-week-and-how-to-beat-i-cover.jpg"
-  },
-  {
-    "title": "Why Does My Gut Wake Me Up at 3 AM? The Microbiome-Sleep Link",
-    "slug": "2026-06-22-why-does-my-gut-wake-me-up-at-3-am-the-microbiome-sleep-link",
-    "excerpt": "Persistent 3 AM wake-ups and restless nights might point to your gut. Discover how your microbiome dictates sleep quality and what specific steps can bring lasting rest.",
-    "date": "2026-06-22",
-    "dateFormatted": "June 22, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "circadian",
-    "coverImage": "posts/images/2026-06-22-why-does-my-gut-wake-me-up-at-3-am-the-microbiome-sleep-link-cover.jpg"
-  },
-  {
-    "title": "Non-Sleep Deep Rest: Myths, Mechanisms, and Finding Calm",
-    "slug": "2026-06-15-non-sleep-deep-rest-myths-mechanisms-and-finding-calm",
-    "excerpt": "Feeling exhausted but can't truly rest? Discover how Non-Sleep Deep Rest (NSDR) and Yoga Nidra offer profound restoration, busting myths about real calm.",
-    "date": "2026-06-15",
-    "dateFormatted": "June 15, 2026",
-    "readTime": 6,
-    "category": "tools",
-    "categoryLabel": "Tools",
-    "coverImage": "posts/images/2026-06-15-non-sleep-deep-rest-myths-mechanisms-and-finding-calm-cover.jpg"
-  },
-  {
-    "title": "Rapid Rest: Firefighter's Field Manual for On-Shift Deep Sleep",
-    "slug": "2026-06-11-rapid-rest-firefighters-field-manual-for-on-shift-deep-sleep",
-    "excerpt": "For firefighters and first responders, deep sleep between calls seems impossible. This field manual offers practical strategies and quick relaxation techniques to achieve restorative rest amidst unpredictable schedules.",
-    "date": "2026-06-11",
-    "dateFormatted": "June 11, 2026",
-    "readTime": 5,
-    "category": "special",
-    "categoryLabel": "Shift Work",
-    "coverImage": "posts/images/2026-06-11-rapid-rest-firefighters-field-manual-for-on-shift-deep-sleep-cover.jpg"
-  },
-  {
-    "title": "Beyond CBD: CBN & CBG for Your 3 AM Wake-Ups",
-    "slug": "2026-06-08-beyond-cbd-cbn-cbg-for-your-3-am-wake-ups",
-    "excerpt": "Frustrated by sleepless nights even after trying CBD? Emerging science points to minor cannabinoids like CBN and CBG offering targeted relief for specific sleep problems, from anxiety-driven onset to those stubborn 3 AM awakenings, without addiction.",
-    "date": "2026-06-08",
-    "dateFormatted": "June 8, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "supplements",
-    "coverImage": "posts/images/2026-06-08-beyond-cbd-cbn-cbg-for-your-3-am-wake-ups-cover.jpg"
-  },
-  {
-    "title": "Why Sleeping In on Weekends Harms Your Health and Metabolism",
-    "slug": "2026-06-04-why-sleeping-in-on-weekends-harms-your-health-and-metabolism",
-    "excerpt": "Your weekend sleep-ins might feel like a reset, but they're secretly throwing your body's internal clock into chaos, impacting your mood, energy, and even your metabolism all week long. Discover the hidden costs of social jet lag.",
-    "date": "2026-06-04",
-    "dateFormatted": "June 4, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "circadian",
-    "coverImage": "posts/images/2026-06-04-why-sleeping-in-on-weekends-harms-your-health-and-metabolism-cover.jpg"
-  },
-  {
-    "title": "Wide Awake at 3 AM? Why Hormones Sabotage Perimenopause Sleep",
-    "slug": "2026-06-01-wide-awake-at-3-am-why-hormones-sabotage-perimenopause-sleep",
-    "excerpt": "The crushing exhaustion of perimenopause sleep loss is real. Discover how fluctuating hormones disrupt sleep architecture and learn evidence-based strategies to reclaim your nights.",
-    "date": "2026-06-01",
-    "dateFormatted": "June 1, 2026",
-    "readTime": 7,
-    "category": "science",
-    "categoryLabel": "life-stages",
-    "coverImage": "posts/images/2026-06-01-wide-awake-at-3-am-why-hormones-sabotage-perimenopause-sleep-cover.jpg"
-  },
-  {
-    "title": "Why You're Still Tired: The Hidden Impact of Noise on Deep Sleep",
-    "slug": "2026-05-28-why-youre-still-tired-the-hidden-impact-of-noise-on-deep-sle",
-    "excerpt": "Waking up exhausted despite a 'quiet' room? Discover how subtle, low-frequency urban noise secretly fragments your deep sleep, leaving you chronically fatigued.",
-    "date": "2026-05-28",
-    "dateFormatted": "May 28, 2026",
-    "readTime": 5,
-    "category": "science",
-    "categoryLabel": "sleep-hygiene",
-    "coverImage": "posts/images/2026-05-28-why-youre-still-tired-the-hidden-impact-of-noise-on-deep-sle-cover.jpg"
-  },
-  {
-    "title": "Why 8 Hours of Sleep Still Leaves Your Brain Foggy",
-    "slug": "2026-05-25-why-8-hours-of-sleep-still-leaves-your-brain-foggy",
-    "excerpt": "Getting enough sleep isn't always enough. Discover how your brain truly cleans, consolidates memories, and recharges during sleep—and what happens when it doesn't.",
-    "date": "2026-05-25",
-    "dateFormatted": "May 25, 2026",
-    "readTime": 5,
-    "category": "science",
-    "categoryLabel": "Science",
-    "coverImage": "posts/images/2026-05-25-why-8-hours-of-sleep-still-leaves-your-brain-foggy-cover.jpg"
-  },
-  {
-    "title": "Magnesium, L-Theanine, Apigenin: Natural Sleep Aids Without Grogginess",
-    "slug": "2026-05-21-magnesium-l-theanine-apigenin-natural-sleep-aids-without-gro",
-    "excerpt": "Tired of melatonin hangovers? Explore how Magnesium Threonate, L-Theanine, and Apigenin offer a new path to natural, deep sleep without morning grogginess.",
-    "date": "2026-05-21",
-    "dateFormatted": "May 21, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "supplements",
-    "coverImage": "posts/images/2026-05-21-magnesium-l-theanine-apigenin-natural-sleep-aids-without-gro-cover.jpg"
-  },
-  {
-    "title": "Sleeping 8 Hours But Still Exhausted? Your Meds Might Be Why",
-    "slug": "2026-05-18-sleeping-8-hours-but-still-exhausted-your-meds-might-be-why",
-    "excerpt": "Waking up tired despite enough sleep? Your daily medications, from allergy pills to blood pressure drugs, might be secretly sabotaging your rest. Discover how.",
-    "date": "2026-05-18",
-    "dateFormatted": "May 18, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-05-18-sleeping-8-hours-but-still-exhausted-your-meds-might-be-why-cover.jpg"
-  },
-  {
-    "title": "When Your Sleep Tracker Lies: Interpreting Data Without the Anxiety",
-    "slug": "2026-05-14-when-your-sleep-tracker-lies-interpreting-data-without-the-a",
-    "excerpt": "Feeling fine but your sleep tracker says otherwise? Learn to critically interpret wearable sleep data, distinguish real issues from noise, and reduce 'orthosomnia' anxiety.",
-    "date": "2026-05-14",
-    "dateFormatted": "May 14, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "tools",
-    "coverImage": "posts/images/2026-05-14-when-your-sleep-tracker-lies-interpreting-data-without-the-a-cover.jpg"
-  },
-  {
     "title": "Why Your Sleep Tracker Makes You Anxious (And How to Fix It)",
     "slug": "2026-05-11-why-your-sleep-tracker-makes-you-anxious-and-how-to-fix-it",
     "excerpt": "Are you meticulously optimizing sleep data, only to feel more anxious? Discover how orthosomnia makes your sleep worse and learn counter-intuitive strategies to reclaim natural rest.",
@@ -407,50 +66,6 @@
     "coverImage": "posts/images/2026-05-11-why-your-sleep-tracker-makes-you-anxious-and-how-to-fix-it-cover.jpg"
   },
   {
-    "title": "Neurodivergent Sleep: Stop Fighting Your ADHD or Autistic Brain",
-    "slug": "2026-05-07-neurodivergent-sleep-stop-fighting-your-adhd-or-autistic-bra",
-    "excerpt": "Conventional sleep advice often fails neurodivergent brains. Discover precise strategies for ADHD and autism that align with your unique sensory and circadian needs.",
-    "date": "2026-05-07",
-    "dateFormatted": "May 7, 2026",
-    "readTime": 7,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-05-07-neurodivergent-sleep-stop-fighting-your-adhd-or-autistic-bra-cover.jpg"
-  },
-  {
-    "title": "Pregnancy Sleep: Hormones, Positions, and Real Solutions",
-    "slug": "2026-04-30-pregnancy-sleep-hormones-positions-and-real-solutions",
-    "excerpt": "Struggling to sleep through pregnancy despite every pillow and position? It's not just the bump; hormones are sabotaging your rest. Discover why and what actually works.",
-    "date": "2026-04-30",
-    "dateFormatted": "April 30, 2026",
-    "readTime": 5,
-    "category": "special",
-    "categoryLabel": "Life Stages",
-    "coverImage": "posts/images/2026-04-30-pregnancy-sleep-hormones-positions-and-real-solutions-cover.jpg"
-  },
-  {
-    "title": "Why Long COVID Insomnia Isn't Just 'Bad Sleep': Unraveling the Puzzle",
-    "slug": "2026-04-27-why-long-covid-insomnia-isnt-just-bad-sleep-unraveling-the-p",
-    "excerpt": "Long COVID insomnia isn't typical sleeplessness. Discover the neurological shifts behind wired-but-tired exhaustion and targeted strategies to gently reset your body.",
-    "date": "2026-04-27",
-    "dateFormatted": "April 27, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "conditions",
-    "coverImage": "posts/images/2026-04-27-why-long-covid-insomnia-isnt-just-bad-sleep-unraveling-the-p-cover.jpg"
-  },
-  {
-    "title": "Shift Work Insomnia: Adapting CBT-I for Irregular Schedules",
-    "slug": "2026-04-23-shift-work-insomnia-adapting-cbt-i-for-irregular-schedules",
-    "excerpt": "Traditional CBT-I can feel impossible with a rotating schedule. Discover the precise adaptations—like anchor sleep and flexible restriction—that conquer shift work insomnia.",
-    "date": "2026-04-23",
-    "dateFormatted": "April 23, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "shift-work",
-    "coverImage": "posts/images/2026-04-23-shift-work-insomnia-adapting-cbt-i-for-irregular-schedules-cover.jpg"
-  },
-  {
     "title": "Unwiring Your Brain: The 30-Minute Night Shift Sleep Protocol",
     "slug": "2026-04-20-unwiring-your-brain-the-30-minute-night-shift-sleep-protocol",
     "excerpt": "Physically drained but mentally wired after a night shift? Discover the precise 30-minute ritual to signal your brain it's time to switch off, helping you fall asleep faster and stay asleep longer during the day.",
@@ -460,17 +75,6 @@
     "category": "special",
     "categoryLabel": "Shift Work",
     "coverImage": "posts/images/2026-04-20-unwiring-your-brain-the-30-minute-night-shift-sleep-protocol-cover.jpg"
-  },
-  {
-    "title": "Can Your Gut Bacteria Cause Insomnia? The Microbiome-Sleep Link",
-    "slug": "2026-04-16-can-your-gut-bacteria-cause-insomnia-the-microbiome-sleep-li",
-    "excerpt": "Still struggling with sleep despite countless efforts? Your gut might hold the surprising key. Discover how your microbiome influences your internal clock, offering a new path to consistent, restorative rest.",
-    "date": "2026-04-16",
-    "dateFormatted": "April 16, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "circadian",
-    "coverImage": "posts/images/2026-04-16-can-your-gut-bacteria-cause-insomnia-the-microbiome-sleep-li-cover.jpg"
   },
   {
     "title": "The Hardest Part of Good Sleep Has Nothing to Do With Sleep",
@@ -496,17 +100,6 @@
     "coverImage": "posts/images/shift-worker-sleep-protocol-cover.jpg",
     "pillar": true,
     "audience": "shift-workers"
-  },
-  {
-    "title": "Why the 90-Minute Sleep Cycle Myth Leaves You Tired",
-    "slug": "2026-04-14-why-the-90-minute-sleep-cycle-myth-leaves-you-tired",
-    "excerpt": "That popular 'sleep hack' often fails because your sleep cycles are unique. Discover the real science behind truly refreshing rest.",
-    "date": "2026-04-14",
-    "dateFormatted": "April 13, 2026",
-    "readTime": 6,
-    "category": "science",
-    "categoryLabel": "Science",
-    "coverImage": "posts/images/2026-04-14-why-the-90-minute-sleep-cycle-myth-leaves-you-tired-cover.jpg"
   },
   {
     "title": "Sleepy Girl Mocktail: Decoding the Trend for Better Sleep",
@@ -564,76 +157,6 @@
     "coverImage": "posts/images/2026-02-23-harnessing-nsdr-and-yoga-nidra-for-better-sleep-cover.jpg"
   },
   {
-    "title": "The Hidden Toll: How Poor Sleep Affects Your Vital Organs",
-    "slug": "2026-02-16-the-hidden-toll-how-poor-sleep-affects-your-vital-organs",
-    "excerpt": "Explore the long-term impacts of inadequate sleep on key organs and discover actionable strategies to safeguard your health.",
-    "date": "2026-02-16",
-    "dateFormatted": "February 16, 2026",
-    "readTime": 3,
-    "category": "science",
-    "categoryLabel": "Science",
-    "coverImage": "posts/images/2026-02-16-the-hidden-toll-how-poor-sleep-affects-your-vital-organs-cover.jpg"
-  },
-  {
-    "title": "What Time Should I Sleep and Wake?",
-    "slug": "2026-02-02-what-time-should-i-sleep-and-wake",
-    "excerpt": "For shift workers, timing sleep is crucial. Learn how to manage circadian disruption effectively with evidence-based strategies.",
-    "date": "2026-02-02",
-    "dateFormatted": "February 2, 2026",
-    "readTime": 3,
-    "category": "timing",
-    "categoryLabel": "Timing",
-    "coverImage": "posts/images/2026-02-02-what-time-should-i-sleep-and-wake-cover.jpg",
-    "audience": "shift-workers"
-  },
-  {
-    "title": "Box Breathing and 4-7-8 Technique for Better Sleep",
-    "slug": "2026-01-26-box-breathing-and-4-7-8-technique-for-better-sleep",
-    "excerpt": "Discover how box breathing and the 4-7-8 technique can help shift workers and busy humans improve sleep onset and manage circadian disruption.",
-    "date": "2026-01-26",
-    "dateFormatted": "January 26, 2026",
-    "readTime": 3,
-    "category": "tools",
-    "categoryLabel": "Tools",
-    "coverImage": "posts/images/2026-01-26-box-breathing-and-4-7-8-technique-for-better-sleep-cover.jpg",
-    "redirectTo": "2026-03-23-box-breathing-4-7-8-simple-techniques-for-faster-sleep"
-  },
-  {
-    "title": "The Unexpected Connection Between Memory consolidation during REM vs deep sleep and Better Recovery",
-    "slug": "2026-01-19-the-unexpected-connection-between-memory-consolidation-during-rem-vs-deep-sleep-",
-    "excerpt": "Explore how REM and deep sleep impact memory consolidation and discover strategies to enhance your sleep quality.",
-    "date": "2026-01-19",
-    "dateFormatted": "January 19, 2026",
-    "readTime": 3,
-    "category": "science",
-    "categoryLabel": "Science",
-    "coverImage": "posts/images/2026-01-19-the-unexpected-connection-between-memory-consolidation-during-rem-vs-deep-sleep--cover.jpg"
-  },
-  {
-    "title": "Protecting Sleep as a Shift Worker: Evidence-Based Tactics",
-    "slug": "2026-01-12-protecting-sleep-as-a-shift-worker-evidence-based-tactics",
-    "excerpt": "Shift work can disrupt sleep and health. Learn evidence-based strategies to protect your sleep and manage circadian disruption effectively.",
-    "date": "2026-01-12",
-    "dateFormatted": "January 12, 2026",
-    "readTime": 3,
-    "category": "special",
-    "categoryLabel": "Special",
-    "coverImage": "posts/images/2026-01-12-protecting-sleep-as-a-shift-worker-evidence-based-tactics-cover.jpg",
-    "audience": "shift-workers"
-  },
-  {
-    "title": "Nighttime Habits That Help Sleep for Shift Workers",
-    "slug": "2025-12-29-nighttime-habits-that-help-sleep-for-shift-workers",
-    "excerpt": "Discover evidence-based nighttime habits to enhance sleep for shift workers and busy humans. Protect your rest amidst circadian disruption.",
-    "date": "2025-12-29",
-    "dateFormatted": "December 29, 2025",
-    "readTime": 3,
-    "category": "tools",
-    "categoryLabel": "Tools",
-    "coverImage": "posts/images/2025-12-29-nighttime-habits-that-help-sleep-for-shift-workers-cover.jpg",
-    "audience": "shift-workers"
-  },
-  {
     "title": "Long-Term Effects of Poor Sleep: What Shift Workers Need to Know",
     "slug": "2025-12-22-long-term-effects-of-poor-sleep-what-shift-workers-need-to-know",
     "excerpt": "Discover the long-term effects of poor sleep and how shift workers can protect their health with evidence-based strategies.",
@@ -643,30 +166,6 @@
     "category": "science",
     "categoryLabel": "Science",
     "coverImage": "posts/images/2025-12-22-long-term-effects-of-poor-sleep-what-shift-workers-need-to-know-cover.jpg",
-    "audience": "shift-workers"
-  },
-  {
-    "title": "Adjust Your Schedule Without Chaos: A Shift Work Guide",
-    "slug": "2025-12-15-adjust-your-schedule-without-chaos-a-shift-work-guide",
-    "excerpt": "Learn how to manage circadian disruption and protect your sleep as a shift worker with evidence-based tactics.",
-    "date": "2025-12-15",
-    "dateFormatted": "December 15, 2025",
-    "readTime": 3,
-    "category": "special",
-    "categoryLabel": "Special",
-    "coverImage": "posts/images/2025-12-15-adjust-your-schedule-without-chaos-a-shift-work-guide-cover.jpg",
-    "audience": "shift-workers"
-  },
-  {
-    "title": "Myth-Busting Sleep for Shift Workers: What You Need to Know",
-    "slug": "2025-12-10-myth-busting-sleep-for-shift-workers-what-you-need-to-know",
-    "excerpt": "Discover the truths about sleep for shift workers. Learn how to protect your sleep against circadian disruption with evidence-based tactics.",
-    "date": "2025-12-10",
-    "dateFormatted": "December 9, 2025",
-    "readTime": 3,
-    "category": "timing",
-    "categoryLabel": "Timing",
-    "coverImage": "posts/images/2025-12-10-myth-busting-sleep-for-shift-workers-what-you-need-to-know-cover.jpg",
     "audience": "shift-workers"
   },
   {

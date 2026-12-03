@@ -76,15 +76,14 @@ export const CITATIONS = {
   protocol:   { concept: 'shift-work sleep protocol',            url: BASE + 'shift-worker-sleep-protocol.html' },
   light:      { concept: 'circadian phase response to light',    url: BASE + 'shift-worker-sleep-protocol.html' },
   anchor:     { concept: 'wake-time consistency as the anchor',  url: BASE + '2025-07-10-shift-workers-wake-up-consistency.html' },
-  timing:     { concept: 'sleep and wake timing',                url: BASE + '2026-02-02-what-time-should-i-sleep-and-wake.html' },
+  timing:     { concept: 'sleep and wake timing',                url: BASE + '2025-07-10-shift-workers-wake-up-consistency.html' },
   caffeine:   { concept: 'caffeine half-life and adenosine',     url: BASE + 'shift-worker-sleep-protocol.html' },
-  meals:      { concept: 'night-shift meal timing and digestion', url: BASE + '2026-07-16-what-can-i-eat-on-night-shift-to-stop-bloating.html' },
+  meals:      { concept: 'night-shift meal timing and digestion', url: BASE + '2026-08-22-eat-on-day-hours-even-when-you-work-nights.html' },
   windDown:   { concept: 'pre-sleep arousal and wind-down',      url: BASE + '2026-04-20-unwiring-your-brain-the-30-minute-night-shift-sleep-protocol.html' },
-  nap:        { concept: 'prophylactic napping on shift',        url: BASE + '2026-06-11-rapid-rest-firefighters-field-manual-for-on-shift-deep-sleep.html' },
-  inertia:    { concept: 'sleep inertia after waking',           url: BASE + '2026-08-13-conquer-morning-brain-fog-stop-sleep-inertia-fast.html' },
-  noise:      { concept: 'noise and daytime sleep depth',        url: BASE + '2026-05-28-why-youre-still-tired-the-hidden-impact-of-noise-on-deep-sle.html' },
-  cbti:       { concept: 'CBT-I adapted to irregular schedules', url: BASE + '2026-04-23-shift-work-insomnia-adapting-cbt-i-for-irregular-schedules.html' },
-  newborn:    { concept: 'sleep with a newborn at home',         url: BASE + '2026-07-23-how-to-get-functional-sleep-with-a-newborn.html' }
+  nap:        { concept: 'prophylactic napping on shift',        url: BASE + '2026-08-22-the-nap-menu.html' },
+  inertia:    { concept: 'sleep inertia after waking',           url: BASE + '2026-08-22-the-nap-menu.html' },
+  noise:      { concept: 'noise and daytime sleep depth',        url: BASE + 'shift-worker-sleep-protocol.html' },
+  cbti:       { concept: 'CBT-I adapted to irregular schedules', url: 'https://www.sleepmedic.co/manual/' }
 };
 
 // ── Time helpers: minutes-since-midnight, always wrapped ──
