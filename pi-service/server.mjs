@@ -739,7 +739,7 @@ const server = http.createServer(async (req, res) => {
 
 // ── Start ────────────────────────────────────────────
 
-server.listen(PORT, () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`SleepMedic Distribution Service running on :${PORT}`);
   console.log(`  Health:       http://localhost:${PORT}/health`);
   console.log(`  Subscribe:    POST http://localhost:${PORT}/subscribe`);

@@ -98,6 +98,6 @@ only on the Pi.
 ## Config
 
 Pi `.env` (mode 600, never committed): `RESEND_API_KEY`, `FROM_EMAIL`, `ADMIN_KEY`, `ADMIN_EMAIL`,
-`DISCORD_WEBHOOK_URL`, `PORT=3847`.
+`DISCORD_WEBHOOK_URL`, `PORT=3847` (listens on 127.0.0.1 only; cloudflared is the one way in).
 GitHub repo secret: `GEMINI_API_KEY`.
 Analytics: GA4 `G-717M9L2RTM` (see ANALYTICS.md).
