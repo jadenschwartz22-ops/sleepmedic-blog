@@ -39,7 +39,7 @@ git push origin main          # GitHub Pages picks it up
 
 **Pi service** (anything under `pi-service/`):
 ```bash
-ssh pi-ts 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
+ssh pi-ts 'sudo -u sleepmedic git -C /srv/sleepmedic-blog pull --ff-only && sudo systemctl restart sleepmedic'
 ```
 
 ## The weekly brief
@@ -86,8 +86,8 @@ Test a brief: add `&test=1` — delivers ONLY to ADMIN_EMAIL with a [TEST] subje
 
 ```bash
 curl https://pi.sleepmedic.co/health                      # {"status":"ok","subscribers":N}
-ssh pi-ts 'pm2 restart sleepmedic'         # service wedged
-ssh pi-ts 'pm2 logs sleepmedic --lines 50' # why
+ssh pi-ts 'sudo systemctl restart sleepmedic'  # service wedged
+ssh pi-ts 'sudo journalctl -u sleepmedic -n 50' # why
 sudo systemctl restart cloudflared                        # pi.sleepmedic.co unreachable
 ```
 

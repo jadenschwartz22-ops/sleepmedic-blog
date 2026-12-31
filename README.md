@@ -36,7 +36,7 @@ sleepmedic.co (GitHub Pages, deploys on push to main)
         +-- GitHub Actions -- view counts (the weekly post pipeline is disabled, see OPERATIONS.md)
         |
         +-- Raspberry Pi ---- distributes (newsletter, plan emails, RSS->email, Discord)
-                              pi-service/server.mjs, pm2 `sleepmedic`, port 3847
+                              pi-service/server.mjs, systemd `sleepmedic`, port 3847
                               public at pi.sleepmedic.co via Cloudflare Tunnel
 ```
 
@@ -53,7 +53,7 @@ node scripts/covers/make-cover.mjs
 
 # Deploy
 git push origin main
-ssh pi-ts 'cd ~/sleepmedic-blog && git pull && pm2 restart sleepmedic'
+ssh pi-ts 'sudo -u sleepmedic git -C /srv/sleepmedic-blog pull --ff-only && sudo systemctl restart sleepmedic'
 ```
 
 ## Secrets
